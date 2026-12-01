@@ -1,0 +1,13 @@
+{
+  "name": "iss-tracker",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  // GH_TOKEN läses från .devcontainer/.env (gitignorerad) och finns bara i containern
+  "runArgs": ["--env-file", "${localWorkspaceFolder}/.devcontainer/.env"],
+  // Claude-inloggningen överlever ombyggen av containern
+  "mounts": ["source=iss-tracker-claude,target=/home/node/.claude,type=volume"],
+  // git i containern pushar med token och committar som "Claude (agent)" så det syns vad agenten gjort
+  "postCreateCommand": "sudo chown -R node:node /home/node/.claude && git config --global credential.helper '!f() { echo username=x-access-token; echo \"password=$GH_TOKEN\"; }; f' && git config --global user.name 'Claude (agent)' && git config --global user.email 'claude-agent@users.noreply.github.com'"
+}
