@@ -4,7 +4,7 @@
   "features": {
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  // GH_TOKEN läses från .devcontainer/.env (gitignorerad) och finns bara i containern
+  // GH_TOKEN och din git-identitet läses från .devcontainer/.env (gitignorerad)
   "runArgs": ["--env-file", "${localWorkspaceFolder}/.devcontainer/.env"],
   // Claude-inloggningen överlever ombyggen av containern
   "mounts": ["source=iss-tracker-claude,target=/home/node/.claude,type=volume"],
@@ -12,6 +12,6 @@
   "remoteEnv": {
     "SSH_AUTH_SOCK": ""
   },
-  // chown: volymen skapas som root. Sedan: git pushar bara via HTTPS + token, och committar som "Claude (agent)"
-  "postCreateCommand": "sudo chown -R node:node /home/node/.claude && git config --global url.'https://github.com/'.insteadOf 'git@github.com:' && git config --global credential.helper '!f() { echo username=x-access-token; echo \"password=$GH_TOKEN\"; }; f' && git config --global user.name 'Claude (agent)' && git config --global user.email 'claude-agent@users.noreply.github.com'"
+  // chown: volymen skapas som root. Sedan: git pushar bara via HTTPS + token
+  "postCreateCommand": "sudo chown -R node:node /home/node/.claude && git config --global url.'https://github.com/'.insteadOf 'git@github.com:' && git config --global credential.helper '!f() { echo username=x-access-token; echo \"password=$GH_TOKEN\"; }; f'"
 }
